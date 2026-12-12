@@ -149,10 +149,9 @@ python -m src.train
   ranked preventive actions and a what-if table across shipping modes. In `app.py` **all 16 model
   features** can be set (market, department and sales start from values derived from region,
   category and price × quantity, but can be changed), a table lists every feature with its meaning and
-  importance, and an expander shows the exact model input. In `app1.py` the sidebar
-  lists the **top 6 inputs** ranked by model importance (shipping mode 89.0%, promised days 3.7%,
-  order hour 2.2%, region 1.8%, category 1.6%, payment type 0.4%); the remaining inputs sit in an
-  expander.
+  importance, and an expander shows the exact model input. In `app1.py` a wide sidebar shows
+  **all 16 inputs** on one screen in two columns, most important first (shipping mode 89.0%,
+  promised days 3.7%, order hour 2.2%, region 1.8%, category 1.6%, ...), each labelled with its importance.
 - **Test a new delivery promise:** promised days defaults to the mode's standard (First Class 1,
   Second 2, Standard 4, Same Day 0) and can be changed. The model only ever saw the standard promise
   for each mode, so for any other value the app estimates the risk from history: the share of past
