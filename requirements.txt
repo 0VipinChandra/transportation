@@ -1,0 +1,16 @@
+# Supply Chain Delivery Delay Risk Prediction - tested with Python 3.13
+# Install: pip install -r requirements.txt
+
+# Web apps (app1.py, app.py) and loading models/delay_model.pkl
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0    # must match the version that created delay_model.pkl
+xgboost==3.4.1          # must match the version that created delay_model.pkl
+plotly==7.2.0
+
+# Training and the notebook (Supply_Chain_Delay_Prediction.ipynb, src/train.py)
+matplotlib==3.11.2
+seaborn==0.13.2
+notebook==7.6.6
+ipykernel==7.4.0
