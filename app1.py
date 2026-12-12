@@ -8,6 +8,7 @@ Self-contained: it only needs the files written by the notebook (Step 20):
 
 Run:  streamlit run app1.py
 """
+import calendar
 import json
 import pickle
 from datetime import date
@@ -55,7 +56,9 @@ IMP = meta.get("feature_importance", {})
 
 def imp_label(name: str, feature: str) -> str:
     """Input label with the feature's share of the model's importance."""
-    return f"{name} ({IMP[feature]:.1%})" if feature in IMP else name
+    if feature not in IMP:
+        return name
+    return f"{name} ({IMP[feature]:.1%})" if IMP[feature] >= 0.001 else f"{name} (<0.1%)"
 
 
 def risk_for_promise(mode: str, promise: int, hour: int) -> float:
@@ -122,53 +125,126 @@ def recommendations(order: pd.DataFrame, p: float) -> list[tuple[str, str, str]]
 
 
 # ------------------------------------------------------------------ sidebar inputs
-st.sidebar.header("📝 Order details")
-st.sidebar.caption("Change any value: the prediction updates instantly.")
+# A wider, tighter sidebar so all 16 inputs fit on one screen in two columns.
+st.markdown("""
+<style>
+section[data-testid="stSidebar"] { width: 520px !important; min-width: 520px !important; }
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] { height: 1.2rem; padding-top: 0.2rem; }
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 0; padding-bottom: 0.5rem; }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.3rem; }
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] { min-height: 1.2rem; margin-bottom: 0.1rem; }
+section[data-testid="stSidebar"] h2 { padding: 0; font-size: 1.25rem; line-height: 1.3; }
+section[data-testid="stSidebar"] [data-testid="stHeading"] [data-testid="stMarkdownContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { margin-bottom: 0 !important; }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { margin-bottom: 0; }
+</style>
+""", unsafe_allow_html=True)
 
-st.sidebar.subheader("Top 6 inputs")
-st.sidebar.caption("Ranked by the model's feature importance (share in brackets).")
-ship_mode = st.sidebar.selectbox(imp_label("1. Shipping mode", "Shipping Mode"), OPTS["Shipping Mode"],
-                                 index=OPTS["Shipping Mode"].index("Standard Class"))
+FEATURE_HELP = {
+    "Shipping Mode": "Service level: Same Day, First Class, Second Class or Standard Class.",
+    "Days for shipment (scheduled)": "Delivery days promised to the customer.",
+    "order_hour": f"Hour the order was placed. Same Day orders placed at {CUTOFF}:00 or later arrive the next day.",
+    "Type": "How the customer pays.",
+    "Order Region": "Region the order is shipped to.",
+    "Market": "Destination market. Starts at the market of the chosen region.",
+    "Category Name": "Product category of the order line.",
+    "Department Name": "Store department. Starts at the department of the chosen category.",
+    "Customer Segment": "Consumer, Corporate or Home Office.",
+    "order_month": "Month the order was placed.",
+    "order_weekday": "Day of the week the order was placed.",
+    "Order Item Quantity": "Units in the order line (1 to 5 in the data).",
+    "Order Item Product Price": "Price of one unit, in US dollars.",
+    "Sales": "Order line value before discount. Starts at unit price × quantity.",
+    "Order Item Discount Rate": "Discount on the order line, 0 to 0.25 (25%).",
+    "Order Item Profit Ratio": "Profit as a share of the line value; negative means a loss.",
+}
+
+
+def hlp(feature: str, extra: str = "") -> str:
+    return f"{FEATURE_HELP[feature]}{extra} Model feature: `{feature}`."
+
+
+def rng(feature: str) -> tuple[float, float, float]:
+    r = RANGES[feature]
+    return float(r["min"]), float(r["max"]), float(r["median"])
+
+
+st.sidebar.header("📝 Order details")
+st.sidebar.caption(f"All {len(FEATURES)} model features, most important first (importance in brackets).")
+
+r = st.sidebar.columns(2)
+ship_mode = r[0].selectbox(imp_label("Shipping mode", "Shipping Mode"), OPTS["Shipping Mode"],
+                           index=OPTS["Shipping Mode"].index("Standard Class"), help=hlp("Shipping Mode"))
 std_sched = int(MODES[ship_mode]["scheduled_days"])
 # The key depends on the mode, so the promise resets to the mode's standard when the mode changes.
-sched = int(st.sidebar.number_input(
-    imp_label("2. Promised shipping days", "Days for shipment (scheduled)"), 0, 10, std_sched, 1,
+sched = int(r[1].number_input(
+    imp_label("Promised days", "Days for shipment (scheduled)"), 0, 10, std_sched, 1,
     key=f"sched_{ship_mode}", disabled=DAYS_SHARE is None,
-    help=f"Standard promise for {ship_mode}: {std_sched} day(s). Change it to test a new delivery promise."))
+    help=hlp("Days for shipment (scheduled)",
+             f" Standard for {ship_mode}: {std_sched} day(s). Change it to test a new delivery promise.")))
 custom_promise = sched != std_sched
-order_hour = st.sidebar.slider(imp_label("3. Order hour", "order_hour"), 0, 23, 10)
-if ship_mode == "Same Day":
-    st.sidebar.caption(f"Same Day orders placed at {CUTOFF}:00 or later arrive the next day.")
-region = st.sidebar.selectbox(imp_label("4. Destination region", "Order Region"), OPTS["Order Region"],
-                              index=OPTS["Order Region"].index("Western Europe")
-                              if "Western Europe" in OPTS["Order Region"] else 0)
-market = meta["region_to_market"][region]
-category = st.sidebar.selectbox(imp_label("5. Product category", "Category Name"), OPTS["Category Name"],
-                                index=OPTS["Category Name"].index("Cleats")
-                                if "Cleats" in OPTS["Category Name"] else 0)
-department = meta["category_to_department"][category]
-payment = st.sidebar.selectbox(imp_label("6. Payment type", "Type"), OPTS["Type"])
-st.sidebar.caption(f"Market: **{market}** · Department: **{department}** (set by region and category)")
 
-with st.sidebar.expander("Other order details (each under 0.4% importance)"):
-    st.caption("Tested with an order-level split: these do not change the actual transit time, "
-               "so the model gives them almost no weight.")
-    segment = st.selectbox("Customer segment", OPTS["Customer Segment"])
-    qty = st.slider("Quantity", 1, 5, 1)
-    price = st.number_input("Unit price ($)", 1.0, 2000.0,
-                            round(RANGES["Order Item Product Price"]["median"], 2))
-    discount = st.slider("Discount rate", 0.0, 0.25, 0.10, 0.01)
-    profit = st.slider("Profit ratio", -1.0, 0.5, 0.25, 0.01)
-    order_date = st.date_input("Order date", date.today())
+r = st.sidebar.columns(2)
+order_hour = r[0].selectbox(imp_label("Order hour", "order_hour"), list(range(24)), index=10,
+                            format_func=lambda h: f"{h:02d}:00", help=hlp("order_hour"))
+payment = r[1].selectbox(imp_label("Payment type", "Type"), OPTS["Type"], help=hlp("Type"))
+
+r = st.sidebar.columns(2)
+region = r[0].selectbox(imp_label("Region", "Order Region"), OPTS["Order Region"],
+                        index=OPTS["Order Region"].index("Western Europe")
+                        if "Western Europe" in OPTS["Order Region"] else 0, help=hlp("Order Region"))
+mkt_default = meta["region_to_market"].get(region, OPTS["Market"][0])
+market = r[1].selectbox(imp_label("Market", "Market"), OPTS["Market"],
+                        index=OPTS["Market"].index(mkt_default), key=f"market_{region}",
+                        help=hlp("Market", f" {region} is in {mkt_default}."))
+
+r = st.sidebar.columns(2)
+category = r[0].selectbox(imp_label("Category", "Category Name"), OPTS["Category Name"],
+                          index=OPTS["Category Name"].index("Cleats")
+                          if "Cleats" in OPTS["Category Name"] else 0, help=hlp("Category Name"))
+dept_default = meta["category_to_department"].get(category, OPTS["Department Name"][0])
+department = r[1].selectbox(imp_label("Department", "Department Name"), OPTS["Department Name"],
+                            index=OPTS["Department Name"].index(dept_default), key=f"dept_{category}",
+                            help=hlp("Department Name", f" {category} belongs to {dept_default.strip()}."))
+
+r = st.sidebar.columns(2)
+segment = r[0].selectbox(imp_label("Segment", "Customer Segment"), OPTS["Customer Segment"],
+                         help=hlp("Customer Segment"))
+today = date.today()
+month = r[1].selectbox(imp_label("Month", "order_month"), list(range(1, 13)), index=today.month - 1,
+                       format_func=lambda m: calendar.month_name[m], help=hlp("order_month"))
+
+r = st.sidebar.columns(2)
+weekday = r[0].selectbox(imp_label("Weekday", "order_weekday"), list(range(7)), index=today.weekday(),
+                         format_func=lambda d: calendar.day_name[d], help=hlp("order_weekday"))
+q_lo, q_hi, _ = rng("Order Item Quantity")
+qty = int(r[1].number_input(imp_label("Quantity", "Order Item Quantity"), int(q_lo), int(q_hi), 1, 1,
+                            help=hlp("Order Item Quantity")))
+
+r = st.sidebar.columns(2)
+p_lo, p_hi, p_med = rng("Order Item Product Price")
+price = r[0].number_input(imp_label("Unit price $", "Order Item Product Price"), round(p_lo, 2), round(p_hi, 2),
+                          round(p_med, 2), 1.0, format="%.2f",
+                          help=hlp("Order Item Product Price", f" Range in the data: {p_lo:.2f} to {p_hi:.2f}."))
+sales = r[1].number_input(imp_label("Sales $", "Sales"), 0.0, round(p_hi * q_hi, 2), round(price * qty, 2), 1.0,
+                          format="%.2f", key=f"sales_{price}_{qty}", help=hlp("Sales"))
+
+r = st.sidebar.columns(2)
+d_lo, d_hi, _ = rng("Order Item Discount Rate")
+discount = r[0].number_input(imp_label("Discount rate", "Order Item Discount Rate"), round(d_lo, 2),
+                             round(d_hi, 2), 0.10, 0.01, format="%.2f", help=hlp("Order Item Discount Rate"))
+f_lo, f_hi, _ = rng("Order Item Profit Ratio")
+profit = r[1].number_input(imp_label("Profit ratio", "Order Item Profit Ratio"), round(f_lo, 2), round(f_hi, 2),
+                           0.25, 0.01, format="%.2f", help=hlp("Order Item Profit Ratio"))
 
 order = pd.DataFrame([{
     "Shipping Mode": ship_mode, "Type": payment, "Customer Segment": segment,
     "Market": market, "Order Region": region, "Department Name": department,
     "Category Name": category, "Days for shipment (scheduled)": sched,
     "Order Item Quantity": qty, "Order Item Product Price": price,
-    "Order Item Discount Rate": discount, "Sales": price * qty,
-    "Order Item Profit Ratio": profit, "order_month": order_date.month,
-    "order_weekday": order_date.weekday(), "order_hour": order_hour,
+    "Order Item Discount Rate": discount, "Sales": sales,
+    "Order Item Profit Ratio": profit, "order_month": month,
+    "order_weekday": weekday, "order_hour": order_hour,
 }])[FEATURES]
 
 # Each mode always carried one fixed promise in the training data, so the model cannot judge
