@@ -1,0 +1,26 @@
+Shipping Mode,Type,Customer Segment,Market,Order Region,Department Name,Category Name,Days for shipment (scheduled),Order Item Quantity,Order Item Product Price,Order Item Discount Rate,Sales,Order Item Profit Ratio,order_month,order_weekday,order_hour
+Second Class,CASH,Consumer,Europe,Western Europe,Outdoors,Golf Gloves,2,2,24.98999977,0.01,49.97999954,0.25,9,2,15
+Standard Class,DEBIT,Consumer,Europe,Western Europe,Apparel,Men's Footwear,4,1,129.9900055,0.029999999,129.9900055,0.469999999,6,2,10
+Standard Class,TRANSFER,Home Office,Pacific Asia,West Asia,Fan Shop,Indoor/Outdoor Games,4,5,49.97999954,0.170000002,249.8999939,0.129999995,12,4,11
+Second Class,PAYMENT,Consumer,LATAM,Caribbean,Apparel,Cleats,2,5,59.99000168,0.150000006,299.9500122,0.129999995,3,4,12
+Standard Class,DEBIT,Consumer,Europe,Southern Europe,Outdoors,Accessories,4,5,24.98999977,0.170000002,124.9499969,-0.730000019,9,3,4
+Second Class,PAYMENT,Corporate,USCA,South of  USA ,Outdoors,Accessories,2,1,24.98999977,0.180000007,24.98999977,0.479999989,4,4,1
+Standard Class,TRANSFER,Consumer,LATAM,Caribbean,Apparel,Cleats,4,5,59.99000168,0.07,299.9500122,0.280000001,2,6,13
+Standard Class,PAYMENT,Home Office,Pacific Asia,Southeast Asia,Fan Shop,Camping & Hiking,4,1,299.980011,0.039999999,299.980011,0.039999999,12,2,10
+Second Class,DEBIT,Consumer,Europe,Northern Europe,Golf,Women's Apparel,2,1,50.0,0.119999997,50.0,0.209999993,7,5,9
+Standard Class,DEBIT,Corporate,USCA,US Center ,Apparel,Men's Footwear,4,1,129.9900055,0.01,129.9900055,0.079999998,4,0,11
+Standard Class,TRANSFER,Consumer,Africa,North Africa,Fan Shop,Indoor/Outdoor Games,4,3,49.97999954,0.119999997,149.9400024,0.389999986,1,1,10
+Standard Class,TRANSFER,Consumer,LATAM,Central America,Apparel,Cleats,4,3,59.99000168,0.129999995,179.9700012,0.330000013,2,6,3
+Standard Class,TRANSFER,Consumer,LATAM,Central America,Footwear,Cardio Equipment,4,4,99.98999786,0.170000002,399.9599915,0.25,4,5,5
+Standard Class,PAYMENT,Corporate,Pacific Asia,South Asia,Apparel,Cleats,4,2,59.99000168,0.170000002,119.9800034,0.5,2,6,4
+Standard Class,PAYMENT,Consumer,Europe,Western Europe,Fan Shop,Water Sports,4,1,199.9900055,0.180000007,199.9900055,0.100000001,8,2,12
+Standard Class,CASH,Corporate,USCA,East of USA,Golf,Women's Apparel,4,4,50.0,0.059999999,200.0,0.25999999,4,2,22
+Standard Class,DEBIT,Home Office,Pacific Asia,Southeast Asia,Discs Shop,Video Games,4,1,39.75,0.25,39.75,0.340000004,12,5,2
+Second Class,CASH,Home Office,LATAM,Caribbean,Apparel,Cleats,2,2,59.99000168,0.119999997,119.9800034,0.100000001,3,6,12
+Standard Class,CASH,Consumer,USCA,East of USA,Apparel,Men's Footwear,4,1,129.9900055,0.200000003,129.9900055,0.090000004,8,3,15
+Standard Class,DEBIT,Corporate,Africa,East Africa,Footwear,Cardio Equipment,4,2,99.98999786,0.029999999,199.9799957,0.49000001,11,1,9
+Standard Class,PAYMENT,Home Office,Pacific Asia,South Asia,Apparel,Cleats,4,2,59.99000168,0.25,119.9800034,0.319999993,2,4,20
+First Class,TRANSFER,Consumer,USCA,US Center ,Fan Shop,Fishing,1,1,399.980011,0.07,399.980011,0.340000004,7,6,20
+Second Class,DEBIT,Consumer,Europe,Southern Europe,Outdoors,Electronics,2,4,31.98999977,0.02,127.9599991,0.300000012,7,3,0
+Standard Class,TRANSFER,Consumer,Pacific Asia,South Asia,Fan Shop,Camping & Hiking,4,1,299.980011,0.129999995,299.980011,0.140000001,1,1,6
+Standard Class,TRANSFER,Consumer,Africa,West Africa,Apparel,Cleats,4,1,59.99000168,0.170000002,59.99000168,0.449999988,9,0,2

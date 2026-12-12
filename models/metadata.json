@@ -1,0 +1,521 @@
+{
+  "best_model": "XGBoost",
+  "split": "by order (GroupShuffleSplit on Order Id, 80/20)",
+  "baselines": [
+    "Rule: shipping mode only",
+    "Rule: mode + Same Day noon cut-off"
+  ],
+  "train_roc_auc": 0.8012,
+  "performance_by_mode": {
+    "First Class": {
+      "orders": 5263,
+      "late_rate": 1.0,
+      "accuracy": 1.0,
+      "roc_auc_within_mode": null
+    },
+    "Same Day": {
+      "orders": 1862,
+      "late_rate": 0.4919,
+      "accuracy": 1.0,
+      "roc_auc_within_mode": 1.0
+    },
+    "Second Class": {
+      "orders": 6735,
+      "late_rate": 0.7895,
+      "accuracy": 0.7895,
+      "roc_auc_within_mode": 0.4996
+    },
+    "Standard Class": {
+      "orders": 20412,
+      "late_rate": 0.403,
+      "accuracy": 0.5962,
+      "roc_auc_within_mode": 0.4988
+    }
+  },
+  "n_orders": 62897,
+  "same_day_cutoff_hour": 12,
+  "actual_days_share_by_mode": {
+    "First Class": {
+      "2": 1.0
+    },
+    "Same Day": {
+      "0": 0.5207,
+      "1": 0.4793
+    },
+    "Second Class": {
+      "2": 0.2017,
+      "3": 0.1999,
+      "4": 0.1999,
+      "5": 0.2003,
+      "6": 0.1981
+    },
+    "Standard Class": {
+      "2": 0.2023,
+      "3": 0.2009,
+      "4": 0.1991,
+      "5": 0.1961,
+      "6": 0.2016
+    }
+  },
+  "same_day_late_rate_by_hour": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0
+  },
+  "metrics": {
+    "Rule: shipping mode only": {
+      "accuracy": 0.6919,
+      "precision": 0.8818,
+      "recall": 0.5365,
+      "f1": 0.6671,
+      "roc_auc": 0.7384
+    },
+    "Rule: mode + Same Day noon cut-off": {
+      "accuracy": 0.7186,
+      "precision": 0.8902,
+      "recall": 0.5829,
+      "f1": 0.7045,
+      "roc_auc": 0.7715
+    },
+    "Logistic Regression": {
+      "accuracy": 0.7057,
+      "precision": 0.8859,
+      "recall": 0.5608,
+      "f1": 0.6869,
+      "roc_auc": 0.7456
+    },
+    "Random Forest": {
+      "accuracy": 0.7186,
+      "precision": 0.8902,
+      "recall": 0.5829,
+      "f1": 0.7045,
+      "roc_auc": 0.7705
+    },
+    "XGBoost": {
+      "accuracy": 0.7181,
+      "precision": 0.8889,
+      "recall": 0.5831,
+      "f1": 0.7042,
+      "roc_auc": 0.7711
+    }
+  },
+  "cv_roc_auc_mean": 0.7735,
+  "cv_roc_auc_std": 0.006,
+  "confusion_matrix": [
+    [
+      13113,
+      1437
+    ],
+    [
+      8223,
+      11499
+    ]
+  ],
+  "feature_importance": {
+    "Shipping Mode": 0.8896,
+    "Days for shipment (scheduled)": 0.0369,
+    "order_hour": 0.0216,
+    "Order Region": 0.018,
+    "Category Name": 0.0162,
+    "Type": 0.004,
+    "Market": 0.0035,
+    "Department Name": 0.0034,
+    "Customer Segment": 0.0026,
+    "order_month": 0.001,
+    "order_weekday": 0.0008,
+    "Order Item Product Price": 0.0005,
+    "Order Item Discount Rate": 0.0005,
+    "Order Item Profit Ratio": 0.0005,
+    "Sales": 0.0005,
+    "Order Item Quantity": 0.0004
+  },
+  "n_train": 138493,
+  "n_test": 34272,
+  "categorical_options": {
+    "Shipping Mode": [
+      "First Class",
+      "Same Day",
+      "Second Class",
+      "Standard Class"
+    ],
+    "Type": [
+      "CASH",
+      "DEBIT",
+      "PAYMENT",
+      "TRANSFER"
+    ],
+    "Customer Segment": [
+      "Consumer",
+      "Corporate",
+      "Home Office"
+    ],
+    "Market": [
+      "Africa",
+      "Europe",
+      "LATAM",
+      "Pacific Asia",
+      "USCA"
+    ],
+    "Order Region": [
+      "Canada",
+      "Caribbean",
+      "Central Africa",
+      "Central America",
+      "Central Asia",
+      "East Africa",
+      "East of USA",
+      "Eastern Asia",
+      "Eastern Europe",
+      "North Africa",
+      "Northern Europe",
+      "Oceania",
+      "South America",
+      "South Asia",
+      "South of  USA ",
+      "Southeast Asia",
+      "Southern Africa",
+      "Southern Europe",
+      "US Center ",
+      "West Africa",
+      "West Asia",
+      "West of USA ",
+      "Western Europe"
+    ],
+    "Department Name": [
+      "Apparel",
+      "Book Shop",
+      "Discs Shop",
+      "Fan Shop",
+      "Fitness",
+      "Footwear",
+      "Golf",
+      "Health and Beauty ",
+      "Outdoors",
+      "Pet Shop",
+      "Technology"
+    ],
+    "Category Name": [
+      "Accessories",
+      "As Seen on  TV!",
+      "Baby ",
+      "Baseball & Softball",
+      "Basketball",
+      "Books ",
+      "Boxing & MMA",
+      "CDs ",
+      "Cameras ",
+      "Camping & Hiking",
+      "Cardio Equipment",
+      "Children's Clothing",
+      "Cleats",
+      "Computers",
+      "Consumer Electronics",
+      "Crafts",
+      "DVDs",
+      "Electronics",
+      "Fishing",
+      "Fitness Accessories",
+      "Garden",
+      "Girls' Apparel",
+      "Golf Apparel",
+      "Golf Bags & Carts",
+      "Golf Balls",
+      "Golf Gloves",
+      "Golf Shoes",
+      "Health and Beauty",
+      "Hockey",
+      "Hunting & Shooting",
+      "Indoor/Outdoor Games",
+      "Kids' Golf Clubs",
+      "Lacrosse",
+      "Men's Clothing",
+      "Men's Footwear",
+      "Men's Golf Clubs",
+      "Music",
+      "Pet Supplies",
+      "Shop By Sport",
+      "Soccer",
+      "Sporting Goods",
+      "Strength Training",
+      "Tennis & Racquet",
+      "Toys",
+      "Trade-In",
+      "Video Games",
+      "Water Sports",
+      "Women's Apparel",
+      "Women's Clothing",
+      "Women's Golf Clubs"
+    ]
+  },
+  "numeric_ranges": {
+    "Days for shipment (scheduled)": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 4.0
+    },
+    "Order Item Quantity": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 5.0
+    },
+    "Order Item Product Price": {
+      "min": 9.989999771,
+      "median": 59.99000168,
+      "max": 532.5800171
+    },
+    "Order Item Discount Rate": {
+      "min": 0.0,
+      "median": 0.090000004,
+      "max": 0.25
+    },
+    "Sales": {
+      "min": 9.989999771,
+      "median": 199.9199982,
+      "max": 532.5800171
+    },
+    "Order Item Profit Ratio": {
+      "min": -2.75,
+      "median": 0.270000011,
+      "max": 0.5
+    },
+    "order_month": {
+      "min": 1.0,
+      "median": 6.0,
+      "max": 12.0
+    },
+    "order_weekday": {
+      "min": 0.0,
+      "median": 3.0,
+      "max": 6.0
+    },
+    "order_hour": {
+      "min": 0.0,
+      "median": 11.0,
+      "max": 23.0
+    }
+  },
+  "features": [
+    "Shipping Mode",
+    "Type",
+    "Customer Segment",
+    "Market",
+    "Order Region",
+    "Department Name",
+    "Category Name",
+    "Days for shipment (scheduled)",
+    "Order Item Quantity",
+    "Order Item Product Price",
+    "Order Item Discount Rate",
+    "Sales",
+    "Order Item Profit Ratio",
+    "order_month",
+    "order_weekday",
+    "order_hour"
+  ],
+  "overall_late_rate": 0.5728996035076549,
+  "by_shipping_mode": {
+    "First Class": {
+      "late_rate": 1.0,
+      "scheduled_days": 1,
+      "avg_actual_days": 2.0,
+      "p90_actual_days": 2.0,
+      "orders": 26513
+    },
+    "Same Day": {
+      "late_rate": 0.4793,
+      "scheduled_days": 0,
+      "avg_actual_days": 0.4793,
+      "p90_actual_days": 1.0,
+      "orders": 9293
+    },
+    "Second Class": {
+      "late_rate": 0.7983,
+      "scheduled_days": 2,
+      "avg_actual_days": 3.9932,
+      "p90_actual_days": 6.0,
+      "orders": 33806
+    },
+    "Standard Class": {
+      "late_rate": 0.3977,
+      "scheduled_days": 4,
+      "avg_actual_days": 3.9937,
+      "p90_actual_days": 6.0,
+      "orders": 103153
+    }
+  },
+  "late_rate_by_region": {
+    "Canada": 0.516,
+    "Caribbean": 0.5553,
+    "Central Africa": 0.6015,
+    "Central America": 0.5711,
+    "Central Asia": 0.5646,
+    "East Africa": 0.5817,
+    "East of USA": 0.5817,
+    "Eastern Asia": 0.5672,
+    "Eastern Europe": 0.5765,
+    "North Africa": 0.571,
+    "Northern Europe": 0.5625,
+    "Oceania": 0.5632,
+    "South America": 0.5718,
+    "South Asia": 0.5835,
+    "South of  USA ": 0.5852,
+    "Southeast Asia": 0.5798,
+    "Southern Africa": 0.5609,
+    "Southern Europe": 0.568,
+    "US Center ": 0.5753,
+    "West Africa": 0.5469,
+    "West Asia": 0.5781,
+    "West of USA ": 0.5679,
+    "Western Europe": 0.5853
+  },
+  "late_rate_by_category": {
+    "Accessories": 0.5975,
+    "As Seen on  TV!": 0.5909,
+    "Baby ": 0.5505,
+    "Baseball & Softball": 0.575,
+    "Basketball": 0.5781,
+    "Books ": 0.5857,
+    "Boxing & MMA": 0.592,
+    "CDs ": 0.5361,
+    "Cameras ": 0.6121,
+    "Camping & Hiking": 0.5691,
+    "Cardio Equipment": 0.5696,
+    "Children's Clothing": 0.5595,
+    "Cleats": 0.574,
+    "Computers": 0.5271,
+    "Consumer Electronics": 0.5819,
+    "Crafts": 0.5917,
+    "DVDs": 0.5643,
+    "Electronics": 0.5853,
+    "Fishing": 0.5734,
+    "Fitness Accessories": 0.5946,
+    "Garden": 0.5794,
+    "Girls' Apparel": 0.584,
+    "Golf Apparel": 0.5338,
+    "Golf Bags & Carts": 0.6885,
+    "Golf Balls": 0.5738,
+    "Golf Gloves": 0.585,
+    "Golf Shoes": 0.5797,
+    "Health and Beauty": 0.5838,
+    "Hockey": 0.5595,
+    "Hunting & Shooting": 0.5825,
+    "Indoor/Outdoor Games": 0.572,
+    "Kids' Golf Clubs": 0.5758,
+    "Lacrosse": 0.6261,
+    "Men's Clothing": 0.5707,
+    "Men's Footwear": 0.5701,
+    "Men's Golf Clubs": 0.4927,
+    "Music": 0.5947,
+    "Pet Supplies": 0.6144,
+    "Shop By Sport": 0.5761,
+    "Soccer": 0.5515,
+    "Sporting Goods": 0.5893,
+    "Strength Training": 0.5872,
+    "Tennis & Racquet": 0.5828,
+    "Toys": 0.574,
+    "Trade-In": 0.5853,
+    "Video Games": 0.5659,
+    "Water Sports": 0.5724,
+    "Women's Apparel": 0.5705,
+    "Women's Clothing": 0.5816,
+    "Women's Golf Clubs": 0.5706
+  },
+  "region_to_market": {
+    "Canada": "USCA",
+    "Caribbean": "LATAM",
+    "Central Africa": "Africa",
+    "Central America": "LATAM",
+    "Central Asia": "Pacific Asia",
+    "East Africa": "Africa",
+    "East of USA": "USCA",
+    "Eastern Asia": "Pacific Asia",
+    "Eastern Europe": "Europe",
+    "North Africa": "Africa",
+    "Northern Europe": "Europe",
+    "Oceania": "Pacific Asia",
+    "South America": "LATAM",
+    "South Asia": "Pacific Asia",
+    "South of  USA ": "USCA",
+    "Southeast Asia": "Pacific Asia",
+    "Southern Africa": "Africa",
+    "Southern Europe": "Europe",
+    "US Center ": "USCA",
+    "West Africa": "Africa",
+    "West Asia": "Pacific Asia",
+    "West of USA ": "USCA",
+    "Western Europe": "Europe"
+  },
+  "category_to_department": {
+    "Accessories": "Outdoors",
+    "As Seen on  TV!": "Footwear",
+    "Baby ": "Apparel",
+    "Baseball & Softball": "Fitness",
+    "Basketball": "Fitness",
+    "Books ": "Book Shop",
+    "Boxing & MMA": "Footwear",
+    "CDs ": "Discs Shop",
+    "Cameras ": "Technology",
+    "Camping & Hiking": "Fan Shop",
+    "Cardio Equipment": "Footwear",
+    "Children's Clothing": "Apparel",
+    "Cleats": "Apparel",
+    "Computers": "Technology",
+    "Consumer Electronics": "Technology",
+    "Crafts": "Apparel",
+    "DVDs": "Discs Shop",
+    "Electronics": "Outdoors",
+    "Fishing": "Fan Shop",
+    "Fitness Accessories": "Footwear",
+    "Garden": "Outdoors",
+    "Girls' Apparel": "Golf",
+    "Golf Apparel": "Outdoors",
+    "Golf Bags & Carts": "Outdoors",
+    "Golf Balls": "Outdoors",
+    "Golf Gloves": "Outdoors",
+    "Golf Shoes": "Outdoors",
+    "Health and Beauty": "Health and Beauty ",
+    "Hockey": "Fitness",
+    "Hunting & Shooting": "Fan Shop",
+    "Indoor/Outdoor Games": "Fan Shop",
+    "Kids' Golf Clubs": "Outdoors",
+    "Lacrosse": "Fitness",
+    "Men's Clothing": "Apparel",
+    "Men's Footwear": "Apparel",
+    "Men's Golf Clubs": "Outdoors",
+    "Music": "Discs Shop",
+    "Pet Supplies": "Pet Shop",
+    "Shop By Sport": "Golf",
+    "Soccer": "Fitness",
+    "Sporting Goods": "Fitness",
+    "Strength Training": "Footwear",
+    "Tennis & Racquet": "Fitness",
+    "Toys": "Fan Shop",
+    "Trade-In": "Outdoors",
+    "Video Games": "Discs Shop",
+    "Water Sports": "Fan Shop",
+    "Women's Apparel": "Golf",
+    "Women's Clothing": "Apparel",
+    "Women's Golf Clubs": "Outdoors"
+  }
+}
