@@ -12,6 +12,7 @@ import calendar
 import json
 import pickle
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +24,11 @@ MODEL_DIR = Path(__file__).parent / "models"
 MODEL_FILE = MODEL_DIR / "delay_model.pkl"
 
 st.set_page_config(page_title="Delivery Risk Playground", page_icon="📦", layout="wide")
+
+
+def r3(v):
+    """3 decimals, rounding halves up (0.7715 -> 0.772), as in the report; '{:.3f}' would give 0.771."""
+    return str(Decimal(str(v)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
 
 
 # ------------------------------------------------------------------ load artefacts
@@ -257,7 +263,7 @@ band = risk_band(prob)
 # ------------------------------------------------------------------ main page
 st.title("📦 Delivery Delay Risk Playground")
 st.caption(f"Model: **{meta['best_model']}** · test ROC-AUC "
-           f"{meta['metrics'][meta['best_model']]['roc_auc']:.3f} (test orders never seen in training) · "
+           f"{r3(meta['metrics'][meta['best_model']]['roc_auc'])} (test orders never seen in training) · "
            f"trained on {meta['n_train']:,} DataCo order lines · uses only information known before shipment")
 
 tab1, tab2, tab3, tab4 = st.tabs(["🎯 Risk prediction", "🔁 What-if analysis",
@@ -353,11 +359,11 @@ with tab3:
 
 with tab4:
     st.subheader("Model comparison on the test set")
-    st.dataframe(pd.DataFrame(meta["metrics"]).T.style.format("{:.3f}")
+    st.dataframe(pd.DataFrame(meta["metrics"]).T.style.format(r3)
                  .highlight_max(color="#d4edda"), width="stretch")
     st.caption(f"Test orders were split **by order**, so no line of a test order was seen in training. "
-               f"5-fold grouped cross-validated ROC-AUC: {meta['cv_roc_auc_mean']:.3f} ± "
-               f"{meta['cv_roc_auc_std']:.3f}. The two 'Rule' rows use no machine learning.")
+               f"5-fold grouped cross-validated ROC-AUC: {r3(meta['cv_roc_auc_mean'])} ± "
+               f"{r3(meta['cv_roc_auc_std'])}. The two 'Rule' rows use no machine learning.")
     st.subheader("Performance inside each shipping mode")
     pm = pd.DataFrame(meta["performance_by_mode"]).T
     pm.columns = ["Test order lines", "Late rate", "Accuracy", "ROC-AUC within mode"]
