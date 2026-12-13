@@ -1,4 +1,4 @@
-# 🚚 Supply Chain Delivery Delay Risk Prediction
+# Supply Chain Delivery Delay Risk Prediction
 
 Predict whether an order will be **delivered late before it ships**, and recommend
 **preventive management actions**, with a machine learning model served through a Streamlit web app.
